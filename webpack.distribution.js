@@ -1,30 +1,29 @@
 const path = require("path");
-
 const CopyPlugin = require("copy-webpack-plugin");
 const { CleanWebpackPlugin } = require("clean-webpack-plugin"); 
 
 module.exports = {
-    entry:{
-        app : './src/main.js'
+    entry: {
+        app: './src/main.js'
     },
-    output:{
-        filename : 'main.js',
-        path : path.resolve(__dirname,'dist'),
+    output: {
+        filename: 'main.js',
+        path: path.resolve(__dirname, 'dist'),
     },
-    mode : 'production',
-    plugins:[
+    mode: 'production',
+    plugins: [
         new CleanWebpackPlugin({
-            cleanStaleWebpackAssets:false
+            cleanStaleWebpackAssets: false
         }),
         new CopyPlugin({
-            patterns:[
+            patterns: [
                 {
                     from: 'index.html',
-                    context : 'src/'
+                    to: 'index.html'
                 },
                 {
-                    from:'assets/*',
-                    context: 'src/'
+                    from: 'src/assets',
+                    to: 'assets'
                 }
             ]
         })
